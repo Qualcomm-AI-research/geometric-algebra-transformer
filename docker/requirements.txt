@@ -39,7 +39,6 @@ git+https://github.com/dgasmith/opt_einsum.git@1a984b7b75f3e532e7129f6aa13f7ddc3
 torch-ema
 torch==2.2.1
 torchvision
-pyg_lib
 torch_scatter
 torch_sparse
 torch_cluster
@@ -70,7 +69,7 @@ chardet
 cycler
 Cython
 dgl-cu110
-git+https://github.com/AMLab-Amsterdam/lie_learn.git
+git+https://github.com/AMLab-Amsterdam/lie_learn.git@edf012f5f60af320175d2e6269db78b984b5bfc3
 grpcio
 idna
 joblib

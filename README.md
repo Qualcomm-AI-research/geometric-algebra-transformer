@@ -5,6 +5,11 @@ This repository contains the official implementation of the
 [Johann Brehmer, Pim de Haan, Sönke Behrends, and Taco Cohen](mailto:qair.gatr@qti.qualcomm.com),
 published at NeurIPS 2023.
 
+The only official distribution channel for GATr is the GitHub repository
+[Qualcomm-AI-research/geometric-algebra-transformer](https://github.com/Qualcomm-AI-research/geometric-algebra-transformer).
+We do not publish GATr on PyPI or any other package registry, so any package called `gatr` there is
+not ours. Do not install it.
+
 ![GATr = geometric algebra representations + equivariant layers + Transformer architecture](img/gatr.png)
 
 ## 1. Abstract
@@ -50,7 +55,7 @@ On Linux, the command that does this and also
 is
 
 ```bash
-docker run --rm -it -v $PWD:$PWD -w $PWD --gpus=all gatr:latest /bin/bash
+docker run --rm -it --pull=never -v $PWD:$PWD -w $PWD --gpus=all gatr:latest /bin/bash
 ```
 
 ## 3. Running experiments
@@ -163,6 +168,16 @@ Again, there is no guarantee for exact reproducibility due to code changes and s
 To use GATr on your own problem, you will at least need two components from this repository:
 GATr networks, which act on multivector data, and interface functions that embed various geometric
 objects into this multivector representations.
+
+To install GATr as a library, install it directly from this repository and pin it to a commit:
+
+```bash
+pip install "gatr @ git+https://github.com/Qualcomm-AI-research/geometric-algebra-transformer@<commit-sha>"
+```
+
+Use the same `gatr @ git+https://...@<commit-sha>` form when you list GATr as a dependency in a
+`requirements.txt` or `pyproject.toml`. Never depend on `gatr` by name alone: pip would then fetch
+whatever package of that name is on PyPI, which is not ours.
 
 Here is an example code snippet that illustrates the recipe:
 

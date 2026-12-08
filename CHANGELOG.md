@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.4] - 2026-11-30
+
+### Changed
+
+- Document that GitHub is the only official distribution channel for GATr, and how to install it from there.
+- Remove unused `pyg_lib` dependency and pin `lie_learn` to a commit in `docker/requirements.txt`.
+
+### Fixed
+
+- `gatr.__version__` reported `1.4.2` in release 1.4.3; it now matches the release version.
+- Fix the Docker build, which failed installing `openmesh` because its `setup_requires` pulled an incompatible `setuptools_scm`.
+
 ## [1.4.3] - 2025-01-31
 
 ### Changed

@@ -14,7 +14,8 @@ RUN apt update && \
 
 COPY docker/requirements.txt requirements.txt
 
-RUN python3 -m pip install --no-cache-dir --upgrade pip && \
+# openmesh's setup_requires would fetch the latest setuptools_scm, which is incompatible with the system setuptools
+RUN python3 -m pip install --no-cache-dir --upgrade pip "setuptools_scm<8" && \
     python3 -m pip install --no-cache-dir --upgrade --requirement requirements.txt --find-links https://data.pyg.org/whl/torch-2.2.1+cu118.html --extra-index-url https://download.pytorch.org/whl/cu118
 
 COPY docker/ext_packages /docker/ext_packages
